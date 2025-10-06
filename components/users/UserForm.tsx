@@ -11,7 +11,6 @@ interface Address {
 }
 
 const initialAddress: Address = {
-	addressId: 0,
 	line1: "",
 	city: "",
 	state: "",
@@ -51,7 +50,7 @@ export default function UserForm({ initialData, onSubmit }: UserFormProps) {
 	const [dob, setDob] = useState<string>(initialData?.dob || "");
 	const [gender, setGender] = useState<string>(initialData?.gender || "");
 	const [communicationLanguage, setCommunicationLanguage] = useState<string>(initialData?.communicationLanguages?.[0] || "");
-	const [addresses, setAddresses] = useState<Address[]>(initialData?.addresses ? initialData.addresses.map(({ addressId, line2, ...rest }) => rest) : [{ ...initialAddress }]);
+	const [addresses, setAddresses] = useState<Address[]>(initialData?.addresses ? initialData.addresses.map(({ line2, ...rest }) => rest) : [{ ...initialAddress }]);
 	const [photo, setPhoto] = useState<File | null>(null);
 	const [documents, setDocuments] = useState<File[]>([]);
 	const [isSubmitting, setIsSubmitting] = useState(false);
